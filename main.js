@@ -16,9 +16,9 @@
     const DELTA_THRESHOLD = 30;
 
     const descriptions = [
-        `Console software was developed and designed for the lighting controllers monitoring system.`,
-        `Hotel Texel Den Burg is live and taking bookings.<br>Proud to have designed and built this one from scratch.`,
-        `Encolor is a standalone site for a luxury lighting product,designed for the customers who notice the details.`
+        `One consistent interface for a whole range of lighting controllers, from phone to full control panel.`,
+        `Hotel Texel Den Burg, redesigned and built by me.<br>The booking rate went up after the redesign.`,
+        `Encolor is a standalone site for a luxury lighting product, designed for the customers who notice the details.`
     ];
 
     const bgColors = [
@@ -106,13 +106,17 @@
         applyBg(current);
         updateSlideStates();
 
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === current));
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === current);
+            if (i === current) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
         description.innerHTML = descriptions[current];
     }
 
     function updateBackBtnContrast() {
         if (!expanded) {
-            backBtn.classList.remove('on-dark');
+            backBtn.classList.remove('on-dark', 'on-dark-block');
             return;
         }
         const detail = slides[current].querySelector('.detail-sections');
@@ -125,6 +129,7 @@
         // Still over the colored slide background (detail-sections hasn't reached the button)
         if (detailRect.top > btnRect.bottom) {
             backBtn.classList.add('on-dark');
+            backBtn.classList.remove('on-dark-block');
             return;
         }
 
@@ -144,11 +149,8 @@
             blockAtBtn.classList.contains('block-design-system') ||
             blockAtBtn.classList.contains('block-retrospective')
         );
-        if (isDarkBlock) {
-            backBtn.classList.add('on-dark');
-        } else {
-            backBtn.classList.remove('on-dark');
-        }
+        backBtn.classList.toggle('on-dark', Boolean(isDarkBlock));
+        backBtn.classList.toggle('on-dark-block', Boolean(isDarkBlock));
     }
 
     function expand() {
@@ -180,7 +182,7 @@
             section.classList.remove('expanded');
             const activeSlide = slides[current];
             activeSlide.classList.remove('active-detail');
-            backBtn.classList.remove('on-dark');
+            backBtn.classList.remove('on-dark', 'on-dark-block');
             updateSlideStates();
 
             // Re-entry animation: section drives the corner icons + footer,

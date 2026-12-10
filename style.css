@@ -42,6 +42,33 @@ button,
 }
 
 
+/* Visible outline for keyboard users only */
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.pagination-dot:focus-visible,
+.read-more-btn:focus-visible {
+    outline-color: var(--color-cream);
+}
+
+.corner-icon a {
+    display: block;
+    border-radius: 50%;
+    color: white;
+}
+
+.back-btn {
+    border-radius: 50%;
+    color: #1a1a1a;
+}
+
+.back-btn.on-dark {
+    color: white;
+}
+
+
 /* ── Placeholders ── */
 .placeholder {
     width: 100%;
@@ -112,7 +139,7 @@ button,
     width: 53px;
     height: 53px;
     top: 42px;
-    transition: opacity 0.4s ease, transform 0.4s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
 }
 
 .corner-icon svg {
@@ -129,6 +156,7 @@ button,
 }
 
 .expanded .corner-icon {
+    visibility: hidden;
     opacity: 0;
     pointer-events: none;
 }
@@ -146,8 +174,9 @@ button,
     border: none;
     cursor: pointer;
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
 .back-btn svg {
@@ -155,7 +184,8 @@ button,
     height: 100%;
 }
 
-.back-btn svg circle { stroke: #1a1a1a; transition: stroke 0.3s ease; }
+/* Solid fill so page text never shows through the button */
+.back-btn svg circle { stroke: #1a1a1a; fill: #fff; transition: stroke 0.3s ease, fill 0.3s ease; }
 .back-btn svg path   { stroke: #1a1a1a; transition: stroke 0.3s ease; }
 
 /* On colored (non-white) backgrounds, flip to white so the icon stays visible */
@@ -164,7 +194,12 @@ button,
     stroke: white;
 }
 
+/* On the slide's own colour: no fill. On the dark detail blocks: dark fill. */
+.back-btn.on-dark svg circle { fill: transparent; }
+.back-btn.on-dark-block svg circle { fill: #050505; }
+
 .expanded .back-btn {
+    visibility: visible;
     opacity: 1;
     pointer-events: auto;
 }
@@ -361,10 +396,11 @@ button,
     padding: 12px 40px 28px;
     gap: 12px;
     z-index: 10;
-    transition: opacity 0.4s ease;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
 }
 
 .expanded .slide-footer {
+    visibility: hidden;
     position: fixed;
     bottom: 0;
     left: 0;
@@ -666,12 +702,13 @@ button,
     width: 112px;
     height: 112px;
     border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.14);
 }
 
 .swatch-label {
     font-family: var(--font-sans);
-    font-size: 0.7rem;
-    color: rgba(0,0,0,0.45);
+    font-size: 0.75rem;
+    color: rgba(0,0,0,0.62);
 }
 
 .swatch-hex {
@@ -734,10 +771,10 @@ button,
 
 .ds-card-label {
     font-family: var(--font-sans);
-    font-size: 0.6rem;
+    font-size: 0.7rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.65);
     display: block;
     margin-bottom: 20px;
 }
@@ -764,7 +801,7 @@ button,
 .ds-type-val {
     font-family: var(--font-sans);
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.65);
 }
 
 .ds-bar {
@@ -803,7 +840,7 @@ button,
     display: block;
     font-family: var(--font-sans);
     font-size: 0.75rem;
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.65);
     margin-bottom: 12px;
     letter-spacing: 0.02em;
 }
@@ -875,6 +912,10 @@ button,
     padding: 2px;
 }
 
+.ds-toggle--sm.is-on {
+    justify-content: flex-end;
+}
+
 .ds-toggle--sm .ds-toggle-thumb {
     width: 16px;
     height: 16px;
@@ -891,8 +932,8 @@ button,
     width: 100%;
     padding: 10px 14px;
     border-radius: 10px;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.22);
+    background: #0E4161;
+    border: 1px solid #0E4161;
     color: #fff;
     font-family: var(--font-sans);
     font-size: 0.8rem;
@@ -903,8 +944,8 @@ button,
 }
 
 .ds-btn--hover {
-    background: #0E4161;
-    border-color: #0E4161;
+    background: #175A84;
+    border-color: #175A84;
 }
 
 .ds-btn--pressed {
@@ -1062,9 +1103,9 @@ button,
 .process-step-num {
     display: block;
     font-family: var(--font-sans);
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     letter-spacing: 0.2em;
-    color: rgba(var(--process-r), var(--process-g), var(--process-b), 0.55);
+    color: rgba(var(--process-r), var(--process-g), var(--process-b), 0.85);
     margin-bottom: 10px;
 }
 
@@ -1181,7 +1222,7 @@ button,
     font-size: 0.7rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(245, 240, 235, 0.55);
+    color: rgba(245, 240, 235, 0.7);
 }
 
 .retro-card-text {
@@ -1664,6 +1705,51 @@ button,
     }
     .slide.is-next .slide-devices {
         transform: translate(-50%, -50%) translateX(-55vw) scale(0.45);
+    }
+}
+
+/* ─── Short windows (e.g. 13" laptops) — fit the device between title and footer ───
+   The title and device also scale with the window height, so the device never
+   runs into the pagination line. On tall windows the original sizes apply. */
+@media (min-width: 901px), (min-width: 601px) and (min-height: 501px) {
+    :root {
+        --vh: 1vh;
+        --title-top: 70px;       /* where the big title starts */
+        --footer-space: 188px;   /* footer height + a small gap above the dots */
+        --title-size: min(clamp(6rem, 14vw, 13.5rem), 22.5 * var(--vh));
+        --device-max: clamp(380px, 50vw, 740px);
+        --device-ratio: 0.644;   /* image height / width */
+        --device-room: calc(100 * var(--vh) - var(--footer-space) - var(--title-top) - 0.72 * var(--title-size));
+        --device-width: min(var(--device-max), var(--device-room) / var(--device-ratio));
+    }
+
+    .slide-title {
+        font-size: var(--title-size);
+    }
+
+    .slide-devices {
+        width: var(--device-width);
+        top: min(50%, 100% - var(--footer-space) - var(--device-width) * var(--device-ratio) / 2);
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) and (min-height: 501px) {
+    :root {
+        --title-top: 94px;
+        --device-max: clamp(280px, 55vw, 520px);
+    }
+}
+
+@supports (height: 1dvh) {
+    @media (min-width: 601px) {
+        :root { --vh: 1dvh; }
+    }
+}
+
+/* ─── Phones — start each case study below the back button ─── */
+@media (max-width: 600px) {
+    .detail-sections > .detail-block:first-child {
+        padding-top: 76px;
     }
 }
 
