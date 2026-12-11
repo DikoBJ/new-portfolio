@@ -162,6 +162,13 @@
         section.classList.add('expanded');
         backBtn.classList.add('on-dark');
 
+        // Move keyboard and screen reader focus into the case study
+        const heading = slides[current].querySelector('.block-heading');
+        if (heading) {
+            heading.tabIndex = -1;
+            heading.focus({ preventScroll: true });
+        }
+
         requestAnimationFrame(() => {
             section.scrollTo({ top: 0, behavior: 'instant' });
             const detail = slides[current].querySelector('.detail-sections');
@@ -183,8 +190,10 @@
             section.classList.remove('expanded');
             const activeSlide = slides[current];
             activeSlide.classList.remove('active-detail');
-            backBtn.classList.remove('on-dark', 'on-dark-block');
+            backBtn.classList.remove('on-dark', 'on-dark-block', 'is-tucked');
             updateSlideStates();
+            // The button is still hidden on this frame, so hand focus back just after
+            setTimeout(() => readMoreBtn.focus({ preventScroll: true }), 100);
 
             // Re-entry animation: section drives the corner icons + footer,
             // active slide drives its own header + device.
@@ -218,8 +227,21 @@
         collapse();
     });
 
+    // On phones the back button would cover the text, so it hides while the
+    // reader scrolls down and returns as soon as they scroll up (see style.css).
+    let lastScrollTop = 0;
+
+    function updateBackBtnTuck() {
+        const top = section.scrollTop;
+        if (Math.abs(top - lastScrollTop) < 4) return;
+        const pastIntro = top > section.clientHeight + 40;
+        backBtn.classList.toggle('is-tucked', expanded && pastIntro && top > lastScrollTop);
+        lastScrollTop = top;
+    }
+
     section.addEventListener('scroll', () => {
         updateBackBtnContrast();
+        updateBackBtnTuck();
     }, { passive: true });
 
     window.addEventListener('resize', updateBackBtnContrast);
@@ -237,7 +259,7 @@
     };
 
     window.addEventListener('wheel', (e) => {
-        if (!expanded) return;
+        if (!expanded || e.ctrlKey) return;
         if (section.scrollTop > 2 || e.deltaY >= 0) {
             resetCollapsePull();
             return;
@@ -296,6 +318,7 @@
 
     window.addEventListener('wheel', (e) => {
         if (expanded) return;
+        if (e.ctrlKey) return; // pinch or Ctrl + scroll: let the browser zoom
         e.preventDefault();
 
         if (wheelLocked || locked) {

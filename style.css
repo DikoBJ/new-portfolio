@@ -42,6 +42,16 @@ button,
 }
 
 
+/* Read by screen readers and search engines, not shown on the page */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 /* Visible outline for keyboard users only */
 :focus-visible {
     outline: 2px solid currentColor;
@@ -442,6 +452,7 @@ button,
 }
 
 .pagination-dot {
+    position: relative;
     width: 14px;
     height: 14px;
     border-radius: 50%;
@@ -450,6 +461,13 @@ button,
     flex-shrink: 0;
     transition: background 0.4s ease, transform 0.4s ease;
     cursor: pointer;
+}
+
+/* Invisible ::after expands the click target to ~40px without changing visuals */
+.pagination-dot::after {
+    content: '';
+    position: absolute;
+    inset: -14px;
 }
 
 .pagination-dot.active {
@@ -1090,6 +1108,7 @@ button,
 }
 
 .ds-btn {
+    display: block;
     width: 100%;
     padding: 10px 14px;
     border-radius: 10px;
@@ -1099,9 +1118,7 @@ button,
     font-family: var(--font-sans);
     font-size: 0.8rem;
     text-align: center;
-    cursor: default;
     white-space: nowrap;
-    transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .ds-btn--hover {
@@ -1118,7 +1135,6 @@ button,
     background: rgba(82, 82, 100, 0.35);
     border-color: transparent;
     color: rgba(255,255,255,0.35);
-    cursor: not-allowed;
 }
 
 /* ── Grid demo ── */
@@ -1281,9 +1297,9 @@ button,
 
 .process-step-text {
     font-family: var(--font-sans);
-    font-size: 0.85rem;
-    line-height: 1.7;
-    color: rgba(0, 0, 0, 0.6);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(0, 0, 0, 0.66);
     margin: 0;
 }
 
@@ -1659,16 +1675,9 @@ button,
         width: min(320px, 72vw);
     }
     .pagination-dot {
-        position: relative;
         width: 12px;
         height: 12px;
         border-width: 2px;
-    }
-    /* Invisible ::after expands the tap target to ~40px without changing visuals */
-    .pagination-dot::after {
-        content: '';
-        position: absolute;
-        inset: -14px;
     }
 
     .slide-description {
@@ -1794,7 +1803,6 @@ button,
 
     /* Process timeline — tighter typography */
     .process-step-title { font-size: 1.35rem; }
-    .process-step-text  { font-size: 0.82rem; }
 
     /* Retrospective — compact cards */
     .block-retrospective {
@@ -1933,6 +1941,20 @@ button,
     .detail-sections > .detail-block:first-child {
         padding-top: 76px;
     }
+}
+
+/* ─── Phones — keep the back button off the text ─── */
+@media (max-width: 600px) {
+    /* The back button steps aside while reading down, and returns on scroll up */
+    .expanded .back-btn.is-tucked:not(:focus-visible) {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+/* Headings receive focus from the script, so they need no outline */
+.block-heading:focus {
+    outline: none;
 }
 
 /* ─── Respect motion preferences ─── */
