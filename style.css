@@ -568,6 +568,24 @@ button,
     max-width: 400px;
 }
 
+/* Link to the finished website */
+.site-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 0;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    color: #1a1a1a;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+}
+
+@media (hover: hover) {
+    .site-link:hover { text-decoration-thickness: 2px; }
+}
+
 
 /* ── Block: About ── */
 .block-about {
@@ -1541,6 +1559,7 @@ button,
     }
     .block-about .block-heading { order: 1; }
     .block-about .block-text    { order: 2; }
+    .block-about .site-link     { order: 2; align-self: flex-start; margin-top: -24px; }
     .block-about-right {
         order: 3;
         width: 100%;
