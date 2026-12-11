@@ -5,6 +5,7 @@
     const readMoreBtn = document.querySelector('.read-more-btn');
     const backBtn = document.querySelector('.back-btn');
     const slides = document.querySelectorAll('.slide');
+    const imageDialog = document.querySelector('.image-dialog');
     const totalSlides = slides.length;
 
     let current = 0;
@@ -331,6 +332,7 @@
     });
 
     window.addEventListener('keydown', (e) => {
+        if (imageDialog.open) return; // Escape closes the larger image first
         if (expanded) {
             if (e.key === 'Escape') collapse();
             return;
@@ -402,5 +404,43 @@
             index = (index - 1 + N) % N;
             render();
         });
+    });
+
+    // Before / after: the tabs switch between the two screens
+    document.querySelectorAll('.block-compare').forEach((block) => {
+        const tabs = block.querySelectorAll('.compare-tab');
+        const pairs = block.querySelectorAll('.compare-pair');
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => {
+                tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+                pairs.forEach((pair, k) => pair.classList.toggle('is-current', k === i));
+            });
+        });
+    });
+
+    // Before / after: click a screen to see it larger
+    const dialogView = imageDialog.querySelector('.image-dialog-view');
+    const dialogImage = dialogView.querySelector('img');
+    const dialogTitle = imageDialog.querySelector('.image-dialog-title');
+
+    document.querySelectorAll('.compare-zoom').forEach((zoom) => {
+        zoom.addEventListener('click', () => {
+            const image = zoom.querySelector('img');
+            dialogImage.src = image.src;
+            dialogImage.alt = image.alt;
+            dialogTitle.textContent = zoom.dataset.title;
+            imageDialog.showModal();
+            dialogView.scrollTo(0, 0);
+        });
+    });
+
+    imageDialog.querySelector('.image-dialog-close').addEventListener('click', () => imageDialog.close());
+    imageDialog.addEventListener('click', (e) => {
+        if (e.target === imageDialog) imageDialog.close();
+    });
+
+    // Scrolling or swiping on the larger image must not close the case study
+    ['wheel', 'touchstart', 'touchend'].forEach((type) => {
+        imageDialog.addEventListener(type, (e) => e.stopPropagation(), { passive: true });
     });
 })();

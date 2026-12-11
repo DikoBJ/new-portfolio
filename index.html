@@ -62,30 +62,63 @@
                 <!-- Detail sections (revealed on "Read more") -->
                 <div class="detail-sections">
 
-                    <!-- Block: About -->
-                    <section class="detail-block block-about">
-                        <div class="block-about-left">
-                            <h3 class="block-heading">Made to match.</h3>
-                            <p class="block-text">Each lighting controller had its own software, designed by developers, with a lot of inconsistencies between them. My job was to make them feel like one product.</p>
-                            <div class="block-nav-arrows">
-                                <button type="button" class="nav-arrow" aria-label="Previous screen">&lt;</button>
-                                <button type="button" class="nav-arrow" aria-label="Next screen">&gt;</button>
-                            </div>
+                    <!-- Block: Before / after -->
+                    <section class="detail-block block-compare">
+                        <h3 class="block-heading">Familiar, but clearer.</h3>
+                        <p class="block-text">Every lighting controller had its own software, and even the team that built it struggled to find things. I kept the layout lighting programmers already know, and made it easier to find, read and use.</p>
+                        <div class="compare-tabs">
+                            <button type="button" class="compare-tab" aria-pressed="true">Home</button>
+                            <button type="button" class="compare-tab" aria-pressed="false">Console</button>
+                            <button type="button" class="compare-tab" aria-pressed="false">Track Editor</button>
                         </div>
-                        <div class="block-about-right">
-                            <div class="block-about-icon">
-                                <div class="placeholder placeholder-icon">Icon</div>
+                        <div class="compare-pairs">
+                            <div class="compare-pair is-current">
+                                <figure class="compare-shot">
+                                    <h4 class="compare-state">Before</h4>
+                                    <button type="button" class="compare-zoom" data-title="Home: Before" aria-label="Enlarge: Home, Before">
+                                        <img src="assets/Compare_home_before.webp" width="1600" height="1190" alt="Old Home screen with the playbacks as a plain text list" loading="lazy" decoding="async">
+                                    </button>
+                                    <figcaption class="compare-caption">16 playbacks in a plain list. To see what's running, you have to read it line by line.</figcaption>
+                                </figure>
+                                <figure class="compare-shot is-after">
+                                    <h4 class="compare-state">After</h4>
+                                    <button type="button" class="compare-zoom" data-title="Home: After" aria-label="Enlarge: Home, After">
+                                        <img src="assets/Compare_home_after.webp" width="1600" height="1190" alt="New Home screen with a card for each playback" loading="lazy" decoding="async">
+                                    </button>
+                                    <figcaption class="compare-caption">One card per playback. Coloured icons show what's playing or paused at a glance.</figcaption>
+                                </figure>
                             </div>
-                            <div class="ipad-stack">
-                                <div class="ipad-mockup ipad-back">
-                                    <img src="assets/Slider_con_1.webp" alt="Console track list with editor and recorder panels" loading="lazy" decoding="async">
-                                </div>
-                                <div class="ipad-mockup ipad-mid">
-                                    <img src="assets/Slider_con_2.webp" alt="Console track editor with channel values and a keypad" loading="lazy" decoding="async">
-                                </div>
-                                <div class="ipad-mockup ipad-front">
-                                    <img src="assets/Slider_con_3.webp" alt="Console home screen with device, network and playback status" loading="lazy" decoding="async">
-                                </div>
+                            <div class="compare-pair">
+                                <figure class="compare-shot">
+                                    <h4 class="compare-state">Before</h4>
+                                    <button type="button" class="compare-zoom" data-title="Console: Before" aria-label="Enlarge: Console, Before">
+                                        <img src="assets/Compare_console_before.webp" width="1600" height="1190" alt="Old Console screen with grey buttons that all look alike" loading="lazy" decoding="async">
+                                    </button>
+                                    <figcaption class="compare-caption">Every button is the same grey, so nothing stands out. Playback names are cut off.</figcaption>
+                                </figure>
+                                <figure class="compare-shot is-after">
+                                    <h4 class="compare-state">After</h4>
+                                    <button type="button" class="compare-zoom" data-title="Console: After" aria-label="Enlarge: Console, After">
+                                        <img src="assets/Compare_console_after.webp" width="1600" height="1190" alt="New Console screen with blue action buttons" loading="lazy" decoding="async">
+                                    </button>
+                                    <figcaption class="compare-caption">The main actions are blue, so they're quick to find in a dark control room. Playback names fit in full.</figcaption>
+                                </figure>
+                            </div>
+                            <div class="compare-pair">
+                                <figure class="compare-shot">
+                                    <h4 class="compare-state">Before</h4>
+                                    <button type="button" class="compare-zoom" data-title="Track Editor: Before" aria-label="Enlarge: Track Editor, Before">
+                                        <img src="assets/Compare_track_before.webp" width="1600" height="1190" alt="Old Track Editor with 32 universe buttons" loading="lazy" decoding="async">
+                                    </button>
+                                    <figcaption class="compare-caption">32 buttons always on screen, just to pick one universe.</figcaption>
+                                </figure>
+                                <figure class="compare-shot is-after">
+                                    <h4 class="compare-state">After</h4>
+                                    <button type="button" class="compare-zoom" data-title="Track Editor: After" aria-label="Enlarge: Track Editor, After">
+                                        <img src="assets/Compare_track_after.webp" width="1600" height="1190" alt="New Track Editor with one universe number box and arrows" loading="lazy" decoding="async">
+                                    </button>
+                                    <figcaption class="compare-caption">Type a number or use the arrows. One field replaces all 32 buttons.</figcaption>
+                                </figure>
                             </div>
                         </div>
                     </section>
@@ -121,6 +154,10 @@
                                 <span class="process-step-num">05</span>
                                 <h4 class="process-step-title">Handoff</h4>
                                 <p class="process-step-text">I didn’t stop at the designs. I also took care of the component library. I added every reusable component from Figma and tested it in Storybook. I still maintain it, and I update it whenever the design document changes.</p>
+                                <figure class="process-quote">
+                                    <blockquote class="process-quote-text">“It really makes a huge difference. It’s so much easier for us to work and focus on actual development.”</blockquote>
+                                    <figcaption class="process-quote-by">Programmer, Visual Productions</figcaption>
+                                </figure>
                             </li>
                         </ol>
                     </section>
@@ -513,6 +550,17 @@
             <a href="#" class="read-more-btn">Read more</a>
         </div>
     </div>
+
+    <!-- Larger view of a before / after screen -->
+    <dialog class="image-dialog" aria-label="Larger image">
+        <div class="image-dialog-head">
+            <span class="image-dialog-title"></span>
+            <button type="button" class="image-dialog-close">Close</button>
+        </div>
+        <div class="image-dialog-view" tabindex="0">
+            <img alt="">
+        </div>
+    </dialog>
 
     <script src="main.js"></script>
 </body>

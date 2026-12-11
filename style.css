@@ -669,6 +669,167 @@ button,
 }
 
 
+/* ── Block: Before / after ── */
+.block-compare {
+    padding-top: 120px;
+}
+
+.block-compare .block-text {
+    max-width: 640px;
+}
+
+.compare-tabs {
+    display: flex;
+    gap: 32px;
+    margin: 48px 0 32px;
+    border-bottom: 1px solid rgba(0,0,0,0.12);
+}
+
+.compare-tab {
+    padding: 12px 0;
+    margin-bottom: -1px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: rgba(0,0,0,0.6);
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    cursor: pointer;
+}
+
+.compare-tab:hover {
+    color: #1a1a1a;
+}
+
+.compare-tab[aria-pressed="true"] {
+    color: var(--color-bg);
+    border-bottom-color: var(--color-bg);
+    font-weight: 600;
+}
+
+/* Both pairs share one grid cell, so the page never jumps between tabs */
+.compare-pairs {
+    display: grid;
+}
+
+.compare-pair {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-content: start;
+    visibility: hidden;
+}
+
+.compare-pair.is-current {
+    visibility: visible;
+}
+
+.compare-state {
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 1.8rem;
+    line-height: 1.1;
+    margin-bottom: 16px;
+}
+
+.compare-shot.is-after .compare-state {
+    color: var(--color-bg);
+}
+
+.compare-zoom {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 28px;
+    background: none;
+    cursor: zoom-in;
+}
+
+.compare-zoom img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+    .compare-zoom:hover img { transform: scale(1.015); }
+}
+
+.compare-caption {
+    margin-top: 18px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(0,0,0,0.66);
+}
+
+/* Larger view */
+.image-dialog {
+    margin: auto;
+    border: 0;
+    background: none;
+    color: #1a1a1a;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+}
+
+.image-dialog::backdrop {
+    background: #fff;
+}
+
+.image-dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.image-dialog-close {
+    padding: 10px 22px;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 24px;
+    background: #fff;
+    color: #1a1a1a;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.image-dialog-view {
+    width: min(94vw, calc((100vh - 130px) * 1.3445));
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.image-dialog-view img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (max-width: 900px) {
+    .block-compare { padding-top: 80px; }
+    .compare-pair  { gap: 24px; }
+}
+
+@media (max-width: 600px) {
+    .compare-tabs    { margin: 32px 0 24px; }
+    .compare-pair    { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .compare-state   { font-size: 1.6rem; margin-bottom: 12px; }
+    .compare-caption { margin-top: 12px; }
+    .compare-zoom    { border-radius: 18px; }
+
+    /* Taller than the screen is wide, so people can swipe sideways */
+    .image-dialog-view     { width: 94vw; }
+    .image-dialog-view img { width: auto; height: 68vh; max-width: none; }
+}
+
+
 /* ── Block: Colors ── */
 .block-colors {
     display: flex;
@@ -1124,6 +1285,27 @@ button,
     line-height: 1.7;
     color: rgba(0, 0, 0, 0.6);
     margin: 0;
+}
+
+.process-quote {
+    margin: 24px 0 0;
+    max-width: 460px;
+}
+
+.process-quote-text {
+    font-family: var(--font-title);
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: rgb(var(--process-r), var(--process-g), var(--process-b));
+    margin: 0;
+}
+
+.process-quote-by {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: rgba(0, 0, 0, 0.6);
+    margin-top: 10px;
 }
 
 
@@ -1758,6 +1940,7 @@ button,
     .slide,
     .slide-devices,
     .ipad-mockup,
+    .compare-zoom img,
     .read-more-btn,
     .nav-arrow,
     .pagination-dot,
