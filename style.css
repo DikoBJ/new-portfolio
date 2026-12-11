@@ -1374,7 +1374,7 @@ button,
     --process-b: 97;
 }
 
-.slide[data-index="2"] .block-process {
+.slide[data-index="1"] .block-process {
     --process-r: 107;
     --process-g: 74;
     --process-b: 110;
@@ -1599,20 +1599,20 @@ button,
 }
 
 /* Encolor slide — purple variant of the retrospective block */
-.slide[data-index="2"] .block-retrospective {
+.slide[data-index="1"] .block-retrospective {
     background: #050505;
 }
 
-.slide[data-index="2"] .retro-changes {
+.slide[data-index="1"] .retro-changes {
     background: rgba(155, 89, 182, 0.12);
     border-color: rgba(155, 89, 182, 0.32);
 }
 
-.slide[data-index="2"] .retro-changes-label {
+.slide[data-index="1"] .retro-changes-label {
     color: #C89BDB;
 }
 
-.slide[data-index="2"] .retro-changes-list li::before {
+.slide[data-index="1"] .retro-changes-list li::before {
     background: #C89BDB;
 }
 

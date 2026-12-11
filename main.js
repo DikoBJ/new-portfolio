@@ -19,25 +19,25 @@
 
     const descriptions = [
         `One consistent interface for a whole range of lighting controllers, from phone to full control panel.`,
-        `Hotel Texel Den Burg, redesigned by me and built together with a developer on&nbsp;my&nbsp;team.`,
-        `Encolor is a standalone site for a luxury lighting product, designed for the customers who notice the details.`
+        `Encolor is a standalone site for a luxury lighting product, designed for the customers who notice the details.`,
+        `Hotel Texel Den Burg, redesigned by me and built together with a developer on&nbsp;my&nbsp;team.`
     ];
 
     const bgColors = [
         { rgb: [14, 65, 97] },
-        { rgb: [26, 61, 46] },
-        { rgb: [107, 74, 110] }
+        { rgb: [107, 74, 110] },
+        { rgb: [26, 61, 46] }
     ];
 
     // Each project has its own address, e.g. amralinadiana.com/#console
     const projects = [
         { slug: 'console', name: 'Console' },
-        { slug: 'den-burg', name: 'Den Burg' },
-        { slug: 'encolor', name: 'Encolor' }
+        { slug: 'encolor', name: 'Encolor' },
+        { slug: 'den-burg', name: 'Den Burg' }
     ];
     const homeTitle = document.title;
 
-    const readMoreColors = ['#0e4161', '#1a3d2e', '#6b4a6e'];
+    const readMoreColors = ['#0e4161', '#6b4a6e', '#1a3d2e'];
 
     function applyBg(index) {
         const c = bgColors[index];
