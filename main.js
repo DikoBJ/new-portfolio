@@ -19,7 +19,7 @@
 
     const descriptions = [
         `One consistent interface for a whole range of lighting controllers, from phone to full control panel.`,
-        `Hotel Texel Den Burg, redesigned and&nbsp;built&nbsp;by&nbsp;me.`,
+        `Hotel Texel Den Burg, redesigned by me and built together with a developer on&nbsp;my&nbsp;team.`,
         `Encolor is a standalone site for a luxury lighting product, designed for the customers who notice the details.`
     ];
 
