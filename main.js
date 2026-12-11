@@ -149,7 +149,7 @@
         }
 
         // Check which detail-block is currently crossing the back button
-        const blocks = slides[current].querySelectorAll('.detail-block');
+        const blocks = slides[current].querySelectorAll('.detail-block, .case-end');
         let blockAtBtn = null;
         for (const block of blocks) {
             const r = block.getBoundingClientRect();
@@ -162,13 +162,14 @@
         // Dark blocks (design-system on Console, retrospective on Texel/Encolor) need a white icon
         const isDarkBlock = blockAtBtn && (
             blockAtBtn.classList.contains('block-design-system') ||
-            blockAtBtn.classList.contains('block-retrospective')
+            blockAtBtn.classList.contains('block-retrospective') ||
+            blockAtBtn.classList.contains('case-end')
         );
         backBtn.classList.toggle('on-dark', Boolean(isDarkBlock));
         backBtn.classList.toggle('on-dark-block', Boolean(isDarkBlock));
     }
 
-    function expand() {
+    function expand(introTime = 80) {
         if (expanded) return;
         expanded = true;
         document.title = `${projects[current].name} | Diana Amralina`;
@@ -187,12 +188,30 @@
         requestAnimationFrame(() => {
             section.scrollTo({ top: 0, behavior: 'instant' });
             const detail = slides[current].querySelector('.detail-sections');
+            const opened = current;
             if (detail) {
                 setTimeout(() => {
+                    // Skip if the reader already scrolled, closed or changed the project
+                    if (!expanded || closing || current !== opened || section.scrollTop > 10) return;
                     detail.scrollIntoView({ behavior: 'smooth' });
-                }, 80);
+                }, introTime);
             }
         });
+    }
+
+    // Go straight from one open project to another
+    function switchProject(index) {
+        if (imageDialog.open) imageDialog.close();
+        slides[current].classList.remove('active-detail');
+        expanded = false;
+
+        // Change the colour at once instead of fading from the previous project
+        document.body.style.transition = 'none';
+        showProject(index);
+        void document.body.offsetWidth;
+        document.body.style.transition = '';
+
+        expand(900); // long enough to see the new project's title
     }
 
     function collapse() {
@@ -242,8 +261,10 @@
     // Open or close a project so the page matches the address
     function syncToAddress() {
         const target = projectInAddress();
+        if (closing) return; // checked again once the project has closed
         if (expanded) {
-            if (target !== current) collapse();
+            if (target === -1) collapse();
+            else if (target !== current) switchProject(target);
             return;
         }
         if (target === -1) return;
@@ -251,20 +272,31 @@
         expand();
     }
 
+    // "steps" is how far back in the browser history the opening screen is.
+    // It is 0 when the visitor arrived through a direct link to a project.
+    const stepsToHome = () => history.state?.steps || 0;
+
     function openProject() {
         if (expanded) return;
-        history.pushState({ openedHere: true }, '', `#${projects[current].slug}`);
+        history.pushState({ steps: 1 }, '', `#${projects[current].slug}`);
         expand();
+    }
+
+    function openNextProject(index) {
+        if (!expanded || closing || leaving) return;
+        const steps = stepsToHome();
+        history.pushState({ steps: steps ? steps + 1 : 0 }, '', `#${projects[index].slug}`);
+        switchProject(index);
     }
 
     let leaving = false;
 
     function closeProject() {
         if (!expanded || closing || leaving) return;
-        if (history.state?.openedHere) {
-            // Same as the browser's Back button; popstate then closes the project
+        if (stepsToHome()) {
+            // Back to the opening screen; popstate then closes the project
             leaving = true;
-            history.back();
+            history.go(-stepsToHome());
         } else {
             // Opened from a direct link, so there is no page of ours to go back to
             history.replaceState(null, '', location.pathname + location.search);
@@ -287,6 +319,14 @@
     });
 
     backBtn.addEventListener('click', closeProject);
+
+    document.querySelectorAll('.case-end-next').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+            e.preventDefault();
+            openNextProject(projects.findIndex(({ slug }) => `#${slug}` === link.hash));
+        });
+    });
 
     // On phones the back button would cover the text, so it hides while the
     // reader scrolls down and returns as soon as they scroll up (see style.css).
