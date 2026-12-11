@@ -590,6 +590,39 @@ button,
     max-width: 400px;
 }
 
+/* Short row of results under a project intro */
+.results {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 860px;
+    margin: 40px 0 56px;
+    list-style: none;
+}
+
+/* The process block already has space between its parts */
+.block-process .results {
+    margin: -40px 0 0;
+}
+
+.results-value {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-title);
+    font-size: 2.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.results-label {
+    display: block;
+    max-width: 240px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: rgba(0, 0, 0, 0.66);
+}
+
 /* Link to the finished website */
 .site-link {
     display: inline-block;
@@ -1982,6 +2015,18 @@ button,
     .detail-sections > .detail-block:first-child {
         padding-top: 76px;
     }
+}
+
+/* ─── Phones — results stack under each other ─── */
+@media (max-width: 600px) {
+    .results {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin: 32px 0 40px;
+    }
+    .block-process .results { margin: -24px 0 0; }
+    .results-value { font-size: 1.9rem; margin-bottom: 4px; }
+    .results-label { max-width: none; }
 }
 
 /* ─── Phones — keep the back button off the text ─── */

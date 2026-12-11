@@ -11,6 +11,7 @@
     let current = 0;
     let locked = false;
     let expanded = false;
+    let closing = false;
     let wheelTimeout = null;
     let accumulated = 0;
     const LOCK_DURATION = 750;
@@ -18,7 +19,7 @@
 
     const descriptions = [
         `One consistent interface for a whole range of lighting controllers, from phone to full control panel.`,
-        `Hotel Texel Den Burg, redesigned and built by me.<br>The booking rate went up after the redesign.`,
+        `Hotel Texel Den Burg, redesigned and&nbsp;built&nbsp;by&nbsp;me.`,
         `Encolor is a standalone site for a luxury lighting product, designed for the customers who notice the details.`
     ];
 
@@ -27,6 +28,14 @@
         { rgb: [26, 61, 46] },
         { rgb: [107, 74, 110] }
     ];
+
+    // Each project has its own address, e.g. amralinadiana.com/#console
+    const projects = [
+        { slug: 'console', name: 'Console' },
+        { slug: 'den-burg', name: 'Den Burg' },
+        { slug: 'encolor', name: 'Encolor' }
+    ];
+    const homeTitle = document.title;
 
     const readMoreColors = ['#0e4161', '#1a3d2e', '#6b4a6e'];
 
@@ -102,11 +111,16 @@
         if (expanded) return;
         const next = ((index % totalSlides) + totalSlides) % totalSlides;
         if (next === current) return;
-        current = next;
+        showProject(next);
+    }
+
+    function showProject(index) {
+        current = index;
 
         applyBg(current);
         updateSlideStates();
 
+        readMoreBtn.href = `#${projects[current].slug}`;
         dots.forEach((dot, i) => {
             dot.classList.toggle('active', i === current);
             if (i === current) dot.setAttribute('aria-current', 'true');
@@ -157,6 +171,7 @@
     function expand() {
         if (expanded) return;
         expanded = true;
+        document.title = `${projects[current].name} | Diana Amralina`;
 
         slides[current].classList.add('active-detail');
         section.classList.add('expanded');
@@ -181,12 +196,16 @@
     }
 
     function collapse() {
-        if (!expanded) return;
+        if (!expanded || closing) return;
+        closing = true;
+        document.title = homeTitle;
+        if (imageDialog.open) imageDialog.close();
 
         section.scrollTo({ top: 0, behavior: 'smooth' });
 
         setTimeout(() => {
             expanded = false;
+            closing = false;
             section.classList.remove('expanded');
             const activeSlide = slides[current];
             activeSlide.classList.remove('active-detail');
@@ -212,20 +231,62 @@
                 activeSlide.classList.remove('is-returning');
                 section.classList.remove('is-returning');
             }, 900);
+
+            // The address may have changed while the project was closing
+            syncToAddress();
         }, 500);
     }
 
-    applyBg(0);
-    updateSlideStates();
+    const projectInAddress = () => projects.findIndex(({ slug }) => `#${slug}` === location.hash);
+
+    // Open or close a project so the page matches the address
+    function syncToAddress() {
+        const target = projectInAddress();
+        if (expanded) {
+            if (target !== current) collapse();
+            return;
+        }
+        if (target === -1) return;
+        goTo(target);
+        expand();
+    }
+
+    function openProject() {
+        if (expanded) return;
+        history.pushState({ openedHere: true }, '', `#${projects[current].slug}`);
+        expand();
+    }
+
+    let leaving = false;
+
+    function closeProject() {
+        if (!expanded || closing || leaving) return;
+        if (history.state?.openedHere) {
+            // Same as the browser's Back button; popstate then closes the project
+            leaving = true;
+            history.back();
+        } else {
+            // Opened from a direct link, so there is no page of ours to go back to
+            history.replaceState(null, '', location.pathname + location.search);
+            collapse();
+        }
+    }
+
+    window.addEventListener('popstate', () => {
+        leaving = false;
+        syncToAddress();
+    });
+
+    showProject(Math.max(0, projectInAddress()));
+    syncToAddress();
 
     readMoreBtn.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let the browser open a new tab or window
         e.preventDefault();
-        expand();
+        openProject();
     });
 
-    backBtn.addEventListener('click', () => {
-        collapse();
-    });
+    backBtn.addEventListener('click', closeProject);
 
     // On phones the back button would cover the text, so it hides while the
     // reader scrolls down and returns as soon as they scroll up (see style.css).
@@ -269,7 +330,7 @@
         collapsePullTimeout = setTimeout(resetCollapsePull, 220);
         if (collapsePullAccum >= COLLAPSE_PULL_THRESHOLD) {
             resetCollapsePull();
-            collapse();
+            closeProject();
         }
     }, { passive: true });
 
@@ -286,7 +347,7 @@
         if (collapseTouchStartScrollTop > 2) return;
         if (section.scrollTop > 2) return;
         const diffY = e.changedTouches[0].clientY - collapseTouchStartY;
-        if (diffY > 80) collapse();
+        if (diffY > 80) closeProject();
     }, { passive: true });
 
     // After a slide change, suppress the wheel until either the wheel has
@@ -357,7 +418,7 @@
     window.addEventListener('keydown', (e) => {
         if (imageDialog.open) return; // Escape closes the larger image first
         if (expanded) {
-            if (e.key === 'Escape') collapse();
+            if (e.key === 'Escape') closeProject();
             return;
         }
         const isPrev = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
